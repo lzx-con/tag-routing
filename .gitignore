@@ -1,0 +1,7 @@
+# 默认不跟踪新文件。需要增加文件时，先检查是否含订阅链接或密钥。
+/*
+!/.gitignore
+!/README.md
+!/FlClash.js
+!/Shadowrocket.conf
+!/check.mjs
