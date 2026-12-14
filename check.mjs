@@ -42,4 +42,23 @@ const normalized = desktop.filter(r => r !== 'GEOSITE,cn,DIRECT')
   .map(r => r.replace(/^IP-CIDR6,/, 'IP-CIDR,').replace(/^MATCH,/, 'FINAL,'))
 const mobile = lines('Rule')
 compare('规则', mobile, normalized)
+
+// 两端域名规则顺序相同。只模拟域名匹配，检查专用主机是否被更宽的规则抢先匹配。
+function domainPolicy(host) {
+  for (const rule of mobile) {
+    const [type, value, policy] = rule.split(',')
+    if (type === 'DOMAIN' && host === value) return policy
+    if (type === 'DOMAIN-SUFFIX' && (host === value || host.endsWith('.' + value))) return policy
+    if (type === 'DOMAIN-KEYWORD' && host.includes(value)) return policy
+  }
+}
+for (const host of ['muse.ai', 'api.muse.ai', 'agent.meta.ai', 'hatch.metaaivm.com',
+  'demo.cf.metaaiusercontent.com', 's.ecto1usercontent.com', 'demo.meta-agents-apps.workers.dev',
+  'genai-graph.facebook.com']) {
+  assert.equal(domainPolicy(host), 'AI统一', host)
+}
+assert.equal(domainPolicy('auth.meta.com'), '共享组件')
+assert.equal(domainPolicy('graph.facebook.com'), '海外社交')
+assert.equal(domainPolicy('bestvike.muse.ai'), 'DIRECT')
+assert.equal(domainPolicy('unrelated.workers.dev'), undefined)
 console.log('一致性通过。分组 %d 个，电脑 %d 条，手机 %d 条。', expected.length, desktop.length, mobile.length)

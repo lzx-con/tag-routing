@@ -162,7 +162,12 @@ function main(config, profileName) {
   suffix("AI统一", "services.ai.azure.com openai.azure.com endpoints.huggingface.cloud ollama.com perplexity.ai pplx.ai");
   suffix("AI统一", "openrouter.ai grok.com x.ai mistral.ai poe.com character.ai cohere.com cohere.ai together.ai groq.com");
 
+  // Muse 的对话、云端虚拟机和文件。只匹配专用主机，保留其他 Facebook 和 Workers 流量的原策略。
+  suffix("AI统一", "muse.ai meta.ai metaaivm.com metaaiusercontent.com ecto1usercontent.com meta-agents-apps.workers.dev");
+  exact("AI统一", "ai.meta.com genai-graph.facebook.com production.museai.com hatch.ecto1.ai");
+
   // 03B  共享登录、结账、遥测和支持。按主机分流，其他网站调用这些主机也受影响
+  suffix("共享组件", "auth.meta.com");
   exact("共享组件", "cdn.workos.com forwarder.workos.com frontend-apps-multi-region.workos.com images.workoscdn.com");
   exact("共享组件", "setup.workos.com workos.imgix.net challenges.cloudflare.com client-api.arkoselabs.com");
   suffix("共享组件", "js.stripe.com link.com");
