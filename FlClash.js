@@ -103,7 +103,8 @@ function main(config, profileName) {
   function exact(dest, names) { add("DOMAIN",dest,names); }
   function suffix(dest, names) { add("DOMAIN-SUFFIX",dest,names); }
 
-  // 01   局域网、系统连通性和支付
+  // 01   优先直连、局域网、系统连通性和支付
+  rules.push("DOMAIN-KEYWORD,bestvike,DIRECT");
   rules.push("IP-CIDR,127.0.0.0/8,DIRECT,no-resolve");
   rules.push("IP-CIDR,10.0.0.0/8,DIRECT,no-resolve");
   rules.push("IP-CIDR,172.16.0.0/12,DIRECT,no-resolve");

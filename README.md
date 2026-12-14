@@ -10,6 +10,8 @@ Windows 用 [FlClash.js](FlClash.js)，iPhone 用 [Shadowrocket.conf](Shadowrock
 
 ## 选择出口
 
+两端都优先直连域名中含 `bestvike` 的请求。仅在网址路径或查询参数中出现该词时，仍按原域名分流。
+
 | 场景 | 默认选择 | 调整方式 |
 | --- | --- | --- |
 | 日常、影音、下载 | 香港家宽 1x | 在“香港家宽1x”中换编号。也可给影音、下载分别指定独立组 |
@@ -20,7 +22,7 @@ Windows 用 [FlClash.js](FlClash.js)，iPhone 用 [Shadowrocket.conf](Shadowrock
 
 ## 同步维护
 
-两端有 15 个业务组和 9 个线路组。当前电脑 846 条规则、手机 845 条。电脑用本机 GeoSite 的 `cn` 分类补充国内域名，手机依赖内嵌域名列表，未列出的国内域名可能走日常代理。两端均用 `GEOIP,CN,DIRECT,no-resolve` 匹配已有目标 IP。手机的本地 DNS 使用系统设置。
+两端有 15 个业务组和 9 个线路组。当前电脑 847 条规则、手机 846 条。电脑用本机 GeoSite 的 `cn` 分类补充国内域名，手机依赖内嵌域名列表，未列出的国内域名可能走日常代理。两端均用 `GEOIP,CN,DIRECT,no-resolve` 匹配已有目标 IP。手机的本地 DNS 使用系统设置。
 
 修改分组或规则时同时更新两个文件，保留规则顺序。IPv6 规则在电脑使用 `IP-CIDR6`，手机使用 `IP-CIDR`。最后一条在电脑使用 `MATCH`，手机使用 `FINAL`。
 

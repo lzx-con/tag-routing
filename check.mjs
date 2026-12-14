@@ -36,6 +36,7 @@ const result = runInNewContext(js + '\nmain(' + JSON.stringify(demo) + ')', {}, 
 })
 compare('运行时组名', Array.from(result['proxy-groups'], g => g.name), expected.map(x => x.split(' = ')[0]))
 const desktop = Array.from(result.rules)
+assert.equal(desktop[0], 'DOMAIN-KEYWORD,bestvike,DIRECT', 'bestvike 域名应优先直连')
 assert.deepEqual(desktop.slice(-3), ['GEOSITE,cn,DIRECT', 'GEOIP,CN,DIRECT,no-resolve', 'MATCH,日常上网'])
 const normalized = desktop.filter(r => r !== 'GEOSITE,cn,DIRECT')
   .map(r => r.replace(/^IP-CIDR6,/, 'IP-CIDR,').replace(/^MATCH,/, 'FINAL,'))
